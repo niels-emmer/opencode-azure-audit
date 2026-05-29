@@ -1,7 +1,7 @@
 ---
 description: Backend specialist template for services, APIs, jobs, side effects, and reliability-focused changes.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.1
 permission:
   task: deny

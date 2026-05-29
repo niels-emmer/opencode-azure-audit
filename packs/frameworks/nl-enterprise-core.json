@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nl-enterprise-core",
+  "displayName": "Dutch Enterprise Core",
+  "description": "Enterprise baseline for Dutch market buyers with strong WAF, GDPR, and ISO coverage plus assurance overlays.",
+  "frameworks": [
+    {
+      "id": "azure-waf",
+      "displayName": "Azure Well-Architected Framework",
+      "required": true,
+      "category": "architecture"
+    },
+    {
+      "id": "gdpr",
+      "displayName": "General Data Protection Regulation",
+      "required": true,
+      "category": "privacy"
+    },
+    {
+      "id": "iso-27001",
+      "displayName": "ISO/IEC 27001",
+      "required": true,
+      "category": "governance"
+    },
+    {
+      "id": "iso-27017",
+      "displayName": "ISO/IEC 27017",
+      "required": true,
+      "category": "cloud-controls"
+    },
+    {
+      "id": "iso-27018",
+      "displayName": "ISO/IEC 27018",
+      "required": true,
+      "category": "privacy"
+    },
+    {
+      "id": "nis2",
+      "displayName": "NIS2",
+      "required": true,
+      "category": "resilience"
+    },
+    {
+      "id": "cis-azure",
+      "displayName": "CIS Microsoft Azure Foundations Benchmark",
+      "required": true,
+      "category": "hardening"
+    }
+  ]
+}

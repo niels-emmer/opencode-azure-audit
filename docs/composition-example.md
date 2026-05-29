@@ -37,7 +37,7 @@ my-service/
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/qwen3-coder:30b",
+  "model": "ollama/qwen2.5-coder:14b",
   "small_model": "ollama/qwen2.5-coder:7b",
   "default_agent": "goal-executor",
   "instructions": [

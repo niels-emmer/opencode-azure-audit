@@ -22,7 +22,7 @@ How to add/use:
 Current state:
 
 - Balanced mode is default.
-- Max-quality mode remains optional via `opencode.max.json`.
+- Balanced mode is the only supported runtime mode.
 
 ## Azure Cloud Platform Module
 

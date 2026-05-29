@@ -17,14 +17,14 @@ Recommended order:
 
 Keep the default base models when:
 
-- you prefer quality and autonomous completion
+- you want the standard audit operating path
 - the workstation is similar to an Apple Silicon Mac with around 24 GB unified memory
 - the repo is small to medium and local-only
 
 Change them when:
 
-- the workstation cannot run `qwen3-coder:30b` comfortably
-- the repo needs much faster interactive latency than this base prefers
+- the workstation cannot run `qwen2.5-coder:14b` comfortably
+- the repo needs higher-quality synthesis for unusually complex narrative output
 - the project requires multimodal or cloud-backed workflows that the base intentionally avoids
 
 ## Balanced Variant
@@ -33,13 +33,7 @@ If you want a lower-latency version of the same overall shape, start from `openc
 
 That default keeps the same local-first structure but uses `ollama/qwen2.5-coder:14b` as the main model while keeping `ollama/qwen2.5-coder:7b` as the small model.
 
-If you need the max-quality profile on demand, use `opencode.max.json`.
-
-If you need to launch OpenCode against the max-quality variant without replacing `opencode.json`, use:
-
-```bash
-OPENCODE_CONFIG=./opencode.max.json opencode
-```
+For this audit project, this balanced default is the recommended and sufficient operating mode.
 
 ## What Not To Copy Blindly
 

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nl-sme-core",
+  "displayName": "Dutch SME Core",
+  "description": "Balanced baseline for Dutch SME Azure audits with architecture, privacy, and core security controls.",
+  "frameworks": [
+    {
+      "id": "azure-waf",
+      "displayName": "Azure Well-Architected Framework",
+      "required": true,
+      "category": "architecture"
+    },
+    {
+      "id": "gdpr",
+      "displayName": "General Data Protection Regulation",
+      "required": true,
+      "category": "privacy"
+    },
+    {
+      "id": "iso-27001",
+      "displayName": "ISO/IEC 27001",
+      "required": true,
+      "category": "governance"
+    },
+    {
+      "id": "nis2",
+      "displayName": "NIS2",
+      "required": true,
+      "category": "resilience"
+    },
+    {
+      "id": "cis-azure",
+      "displayName": "CIS Microsoft Azure Foundations Benchmark",
+      "required": true,
+      "category": "hardening"
+    }
+  ]
+}

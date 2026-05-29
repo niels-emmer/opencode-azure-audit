@@ -1,0 +1,10 @@
+[
+  {
+    "id": "advisor-rec-001",
+    "category": "Security",
+    "impact": "High",
+    "shortDescription": {
+      "problem": "Storage account public access is enabled"
+    }
+  }
+]

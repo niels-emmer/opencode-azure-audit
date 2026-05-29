@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceId": "ev_run20260529_0001_a1b2c3d4",
+  "runId": "run20260529",
+  "collectedAt": "2026-05-29T12:00:00Z",
+  "source": {
+    "provider": "azure",
+    "service": "policy",
+    "resourceType": "policyAssignment"
+  },
+  "payloadHash": "3333333333333333333333333333333333333333333333333333333333333333",
+  "payload": {
+    "assignmentCount": 12
+  }
+}

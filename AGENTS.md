@@ -15,7 +15,7 @@
 - `opencode-notifier`
 - `opencode-vibeguard`
 
-These are configured in `opencode.json`, `opencode.max.json`, and `opencode.balanced.json`. Do not remove or replace without updating docs and re-validating workflows.
+These are configured in `opencode.json` and `opencode.balanced.json`. Do not remove or replace without updating docs and re-validating workflows.
 
 ## Audit Guardrails
 

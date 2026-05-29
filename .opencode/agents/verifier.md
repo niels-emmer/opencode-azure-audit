@@ -1,7 +1,7 @@
 ---
 description: Focused verification agent for running the narrowest checks, diagnosing failures, and reporting what still blocks completion.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.1
 permission:
   edit: deny

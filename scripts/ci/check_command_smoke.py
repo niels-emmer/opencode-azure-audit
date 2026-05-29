@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 COMMANDS_DIR = ROOT / ".opencode" / "commands"
 
 REQUIRED_COMMANDS = {
+    "prepare.md": ["ready", "authenticate", "audit"],
+    "authenticate.md": ["scope", "authenticated", "ready"],
+    "audit.md": ["fixture", "live", "evidence"],
     "goal.md": ["$ARGUMENTS", "acceptance criteria"],
     "plan.md": ["acceptance", "risk"],
     "test.md": ["evidence"],

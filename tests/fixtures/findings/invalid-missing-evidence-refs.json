@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "findingId": "fd_policy_assignment_non_compliance",
+  "runId": "run20260529",
+  "title": "Policy assignment has non-compliant resources",
+  "pillar": "security",
+  "severity": "high",
+  "rationale": {
+    "summary": "Non-compliant resources were detected under an assigned policy baseline.",
+    "mappingReason": "This impacts preventive guardrails and therefore maps to security posture.",
+    "confidence": 0.92
+  }
+}

@@ -12,6 +12,8 @@ PATTERNS = {
     "private-key": re.compile(r"-----BEGIN (RSA|EC|OPENSSH|DSA) PRIVATE KEY-----"),
     "github-token": re.compile(r"\bghp_[A-Za-z0-9]{36}\b"),
     "openai-key": re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
+    "client-secret-key": re.compile(r"(?i)\b(client[_-]?secret|app[_-]?secret|sp[_-]?secret)\b\s*[:=]\s*['\"]?[A-Za-z0-9._~+/=-]{12,}"),
+    "password-assignment": re.compile(r"(?i)\b(password|passwd)\b\s*[:=]\s*['\"]?[A-Za-z0-9._~+/=-]{8,}"),
 }
 
 EXCLUDE_PREFIXES = (

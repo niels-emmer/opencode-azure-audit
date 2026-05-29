@@ -18,7 +18,7 @@ Required checks:
 - Run `python scripts/ci/check_sample_apps.py`.
 - Run `python scripts/ci/check_secrets_baseline.py`.
 - Run `python scripts/ci/generate_quality_scorecard.py`.
-- Verify balanced default and max-quality optional mode wiring are consistent with docs.
+- Verify balanced mode wiring is consistent with docs.
 - Verify command surface supports the enforced contribution workflow.
 
 Output:

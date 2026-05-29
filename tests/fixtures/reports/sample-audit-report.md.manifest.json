@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-05-29T10:09:29.520470Z",
+  "methodology": {
+    "implementationPlan": "docs/azure-audit-implementation-plan.md",
+    "phase1Backlog": "docs/phase-1-delivery-backlog.md",
+    "phase2Backlog": "docs/phase-2-delivery-backlog.md",
+    "phase3Backlog": "docs/phase-3-delivery-backlog.md"
+  },
+  "provenance": {
+    "evidenceBundlePath": "reports/governance/latest-governance-evidence.json",
+    "evidenceBundleSha256": "e467908e8c90f5e3e771ef56e12a07e248c738b4a713492dbe953437927d0089",
+    "runId": "report-fixture-run"
+  },
+  "release": {
+    "gitCommit": "17a34d5fbc0b0e45956f41ca30cccbe9ea15670a",
+    "version": "0.2.0"
+  },
+  "report": {
+    "path": "/Users/nemmer/repositories/azure-audit/tests/fixtures/reports/sample-audit-report.md",
+    "sha256": "b7db42f6ed80b5450d943fdc175efa7708787925174f4f12a5831c3eac6ec38a"
+  },
+  "schemaVersion": "1.0.0",
+  "signature": {
+    "algorithm": "hmac-sha256",
+    "keySource": "file",
+    "value": "ea7451d05fa108f5f84b65d26e7c0dc08ef33a18b39a3d13c3abfb94f41d360f"
+  }
+}

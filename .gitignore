@@ -16,6 +16,15 @@ __pycache__/
 
 # Generated reports
 reports/platform-quality-scorecard.md
+reports/governance/*
+!reports/governance/README.md
+reports/onboarding/*
+!reports/onboarding/README.md
+reports/packs/*
+!reports/packs/README.md
+reports/runs/*
+!reports/runs/README.md
+reports/**/*.manifest.json
 
 # OpenCode local runtime caches
 .opencode/node_modules/

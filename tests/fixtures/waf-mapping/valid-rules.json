@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "ruleId": "waf_policy_assignment_security",
+      "source": {
+        "service": "policy",
+        "resourceType": "policyAssignment"
+      },
+      "pillar": "security",
+      "severity": "high",
+      "mappingReason": "Policy assignment posture directly affects baseline security controls.",
+      "confidence": 0.95
+    },
+    {
+      "ruleId": "waf_advisor_recommendation_security",
+      "source": {
+        "service": "advisor",
+        "resourceType": "recommendation"
+      },
+      "pillar": "security",
+      "severity": "medium",
+      "mappingReason": "Advisor security recommendations indicate posture gaps.",
+      "confidence": 0.9
+    },
+    {
+      "ruleId": "waf_resource_inventory_operational",
+      "source": {
+        "service": "resource",
+        "resourceType": "resource"
+      },
+      "pillar": "operational-excellence",
+      "severity": "informational",
+      "mappingReason": "Resource inventory completeness supports operational governance and change visibility.",
+      "confidence": 0.85
+    }
+  ]
+}

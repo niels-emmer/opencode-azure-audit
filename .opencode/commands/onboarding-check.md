@@ -12,7 +12,7 @@ Required checks:
 
 - Run `python scripts/platform/bootstrap_check.py`.
 - Confirm required binaries are available (`git`, `python3`, `bun`, `docker`, `ollama`).
-- Confirm plugin baseline is configured across `opencode.json`, `opencode.max.json`, and `opencode.balanced.json`.
+- Confirm plugin baseline is configured across `opencode.json` and `opencode.balanced.json`.
 - Confirm repository validation passes.
 
 Output:

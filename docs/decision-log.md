@@ -15,9 +15,9 @@ Use this format for new entries:
 ## 2026-05-29 - Balanced mode as default
 
 - Context: Max-quality default caused frequent slowdowns and model release friction on the target workstation.
-- Decision: Set `opencode.json` to balanced defaults and move max-quality profile to `opencode.max.json`.
-- Rationale: Keep day-to-day orchestration usable while preserving an explicit quality-on-demand path.
-- Impact: Standard `/goal` path runs balanced by default; max-quality remains available through `/goal-quality`, `/stabilize-quality`, and `OPENCODE_CONFIG=./opencode.max.json`.
+- Decision: Set `opencode.json` to balanced defaults and standardize the project on a single supported runtime mode.
+- Rationale: Keep day-to-day orchestration usable, stable, and simple with one validated operating path.
+- Impact: Standard `/goal` and `/stabilize` paths run balanced by default, and quality-specific optional mode artifacts were removed.
 - Follow-up: Continue tuning balanced limits and command ergonomics based on measured usage.
 
 ## 2026-05-29 - Module platform contract and activation model

@@ -38,7 +38,7 @@ Links/examples to re-verify:
 Objective:
 Latency budget:
 Quality requirement:
-Recommended mode: balanced|max-quality
+Recommended mode: balanced
 Reason:
 ```
 

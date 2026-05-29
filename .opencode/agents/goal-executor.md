@@ -1,7 +1,7 @@
 ---
 description: High-autonomy primary agent for goal-driven local development. Use for end-to-end work that should continue through implementation and verification until complete or truly blocked.
 mode: primary
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.2
 steps: 80
 permission:

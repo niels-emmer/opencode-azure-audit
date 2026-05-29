@@ -1,0 +1,1 @@
+fixture-signing-key-for-local-verification-only

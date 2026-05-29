@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "tenantId": "11111111-2222-3333-4444-555555555555",
+  "scopeType": "subscription",
+  "subscriptionId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+  "scope": "/subscriptions/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+  "principalDisplayName": "azure-audit-reader-sp",
+  "requiredReadRoles": [
+    "Reader",
+    "Resource Policy Reader"
+  ],
+  "metadata": {
+    "engagement": "customer-audit-001"
+  }
+}

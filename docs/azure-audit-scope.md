@@ -4,6 +4,10 @@
 
 Create a secure, repeatable audit workflow for customer Azure subscriptions using local-first agentic execution and Azure-native evidence sources.
 
+Execution roadmap:
+
+- [docs/azure-audit-implementation-plan.md](azure-audit-implementation-plan.md)
+
 ## In Scope
 
 - subscription and management group posture discovery
@@ -35,10 +39,4 @@ Create a secure, repeatable audit workflow for customer Azure subscriptions usin
 
 ## Validation Baseline
 
-Run:
-
-```bash
-python scripts/ci/validate_repo.py
-python scripts/ci/check_command_smoke.py
-python scripts/ci/check_secrets_baseline.py
-```
+Use `/prepare` for operator readiness and `/precommit` for maintainer validation before publishing changes.

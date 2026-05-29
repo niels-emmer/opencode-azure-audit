@@ -24,7 +24,6 @@ REQUIRED_PLUGIN_BASELINE = [
 
 CONFIG_PROFILES = [
     "opencode.json",
-    "opencode.max.json",
     "opencode.balanced.json",
 ]
 

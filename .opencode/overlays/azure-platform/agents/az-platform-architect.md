@@ -1,7 +1,7 @@
 ---
 description: Azure platform engineering agent template for infrastructure, identity, policies, and deployment workflows.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.1
 permission:
   edit: allow

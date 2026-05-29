@@ -2,15 +2,17 @@
 
 The platform quality scorecard summarizes the status of core platform checks in a single report.
 
+OpenCode path:
+
+1. `/platform-scorecard`
+
 ## Generate
 
-```bash
-python scripts/ci/generate_quality_scorecard.py
-```
+Generation is implemented by [scripts/ci/generate_quality_scorecard.py](../scripts/ci/generate_quality_scorecard.py).
 
 Output file:
 
-- [reports/platform-quality-scorecard.md](../reports/platform-quality-scorecard.md)
+- `reports/platform-quality-scorecard.md` at runtime
 
 ## Included Checks
 

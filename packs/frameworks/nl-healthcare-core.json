@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nl-healthcare-core",
+  "displayName": "Dutch Healthcare Core",
+  "description": "Healthcare-oriented baseline with WAF, GDPR, ISO security and privacy controls, and NEN 7510 overlay.",
+  "frameworks": [
+    {
+      "id": "azure-waf",
+      "displayName": "Azure Well-Architected Framework",
+      "required": true,
+      "category": "architecture"
+    },
+    {
+      "id": "gdpr",
+      "displayName": "General Data Protection Regulation",
+      "required": true,
+      "category": "privacy"
+    },
+    {
+      "id": "iso-27001",
+      "displayName": "ISO/IEC 27001",
+      "required": true,
+      "category": "governance"
+    },
+    {
+      "id": "iso-27701",
+      "displayName": "ISO/IEC 27701",
+      "required": true,
+      "category": "privacy"
+    },
+    {
+      "id": "nen-7510",
+      "displayName": "NEN 7510",
+      "required": true,
+      "category": "sector"
+    },
+    {
+      "id": "cis-azure",
+      "displayName": "CIS Microsoft Azure Foundations Benchmark",
+      "required": true,
+      "category": "hardening"
+    }
+  ]
+}

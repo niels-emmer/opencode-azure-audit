@@ -4,7 +4,7 @@ agent: reviewer
 ---
 Audit alignment across:
 
-- `opencode.json` and `opencode.max.json`
+- `opencode.json` and `opencode.balanced.json`
 - `.opencode/agents/`
 - `.opencode/commands/`
 - `README.md`, `AGENTS.md`, and `docs/workflow.md`

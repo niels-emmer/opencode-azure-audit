@@ -1,70 +1,50 @@
 # Setup
 
+This framework is intended to be operated from [OpenCode TUI](https://opencode.ai/docs/tui/).
+
+Once OpenCode is open in the repository root, the supported workflow is slash-command driven.
+
 ## Requirements
 
-- macOS with zsh
-- Ollama running locally
-- OpenCode installed
-- Bun installed (required for npm plugin install at OpenCode startup)
+1. macOS with zsh
+2. OpenCode available for the repository
+3. Ollama available locally
+4. Azure CLI available for live subscription audits
+5. Bun and Docker available for repository bootstrap and plugin behavior
 
-This base is tuned for:
+Recommended workstation baseline:
 
-- Apple Silicon MacBook M4 Pro
-- 24 GB unified memory
-- local Ollama at `http://localhost:11434/v1`
+1. Apple Silicon class Mac
+2. around 24 GB unified memory
+3. local Ollama endpoint available
 
-## Install Models
+## OpenCode-First Start
 
-Recommended defaults:
+After the repository is cloned and opened in OpenCode, start with these commands:
 
-```bash
-ollama pull qwen3-coder:30b
-ollama pull qwen2.5-coder:7b
-ollama pull qwen2.5-coder:14b
-```
+1. `/prepare`
+2. `/framework-pack list`
+3. `/audit fixture`
 
-## Start OpenCode
+This gives the operator a safe dry run before touching a live Azure subscription.
 
-Launch OpenCode from the repository root so it picks up `opencode.json` and `.opencode/`.
+## Live Audit Readiness
 
-```bash
-opencode
-```
+Before a live audit, use:
 
-Or use Ollama's launcher if you prefer its integration flow.
+1. `/authenticate /subscriptions/<subscription-id>`
+2. `/framework-pack install dutch sme` or another relevant pack
+3. `/audit /subscriptions/<subscription-id>`
 
-To use the max-quality variant on demand:
-
-```bash
-OPENCODE_CONFIG=./opencode.max.json opencode
-```
-
-If you need compatibility with older instructions, the balanced alias still works:
-
-```bash
-OPENCODE_CONFIG=./opencode.balanced.json opencode
-```
+The authentication step confirms Azure access and scope readability from within OpenCode.
 
 ## Restart Requirement
 
-OpenCode loads config and repo-local agents/commands/instructions at startup. Any changes to these files require an OpenCode restart.
+OpenCode loads repo-local configuration, commands, agents, and instructions at startup. If those files change, restart OpenCode before relying on the updated behavior.
 
-Plugin note:
+## What To Read Next
 
-- Plugins configured in `opencode.json` are loaded at startup.
-- npm plugin installation happens during startup through Bun.
-- First run may require network access to fetch plugin packages.
-
-## Verifying the Setup
-
-Inside OpenCode:
-
-1. Confirm the default agent is the custom goal executor.
-2. Confirm the selected model resolves to `ollama/qwen2.5-coder:14b` for the default config, or `ollama/qwen3-coder:30b` for the max-quality config.
-3. Run a small command such as:
-
-```text
-/goal describe the current repository structure and tighten any stale repo guidance
-```
-
-You should see inspect-first behavior and a concise completion summary.
+1. [docs/operator-flow.md](operator-flow.md)
+2. [docs/onboarding-wizard.md](onboarding-wizard.md)
+3. [docs/evidence-collection.md](evidence-collection.md)
+4. [docs/governance-evidence.md](governance-evidence.md)

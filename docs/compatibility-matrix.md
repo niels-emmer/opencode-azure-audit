@@ -8,7 +8,6 @@ This matrix tracks validated platform/runtime combinations.
 |---|---|---|
 | macOS (Apple Silicon) | M4 Pro, 24 GB RAM target | validated |
 | OpenCode config | `opencode.json` balanced default | validated |
-| Optional max profile | `opencode.max.json` | validated |
 | Python | 3.x | validated |
 | Docker | recent stable with compose plugin | validated |
 | Ollama server | local `http://localhost:11434/v1` | validated |
@@ -19,7 +18,6 @@ This matrix tracks validated platform/runtime combinations.
 |---|---|
 | Main default | `qwen2.5-coder:14b` |
 | Small | `qwen2.5-coder:7b` |
-| Max-quality main | `qwen3-coder:30b` |
 
 ## CI Baseline
 

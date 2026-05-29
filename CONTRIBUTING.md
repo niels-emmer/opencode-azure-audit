@@ -54,13 +54,15 @@ For non-trivial changes, this command sequence is recommended:
 Additional base-platform commands:
 
 - `/mode-status` to inspect active/optional mode wiring.
-- `/mode-balanced-objective` and `/mode-quality-objective` to force execution mode.
+- `/mode-balanced-objective` to force balanced execution mode.
 - `/cloud-plan`, `/cloud-verify`, and `/cloud-arch-review` for shared cloud-targeted workflows.
 - `/agent-audit` to check config/agent/command/doc alignment.
 - `/repo-bootstrap-check` to verify framework readiness.
 - `/onboarding-check` to verify workstation readiness.
 - `/platform-scorecard` to generate consolidated quality status.
 - `/decision-log` to append durable decisions to `docs/decision-log.md`.
+- `/framework-pack` to list, install, and apply framework packs for governance outputs.
+- `/governance-evidence` to generate governance outputs in default or selected framework-pack context.
 
 Module planning references:
 

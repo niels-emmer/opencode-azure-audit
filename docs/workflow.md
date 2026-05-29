@@ -1,8 +1,16 @@
 # Workflow
 
+This repository is operated and customized from OpenCode TUI.
+
 ## Default Operating Mode
 
 This repository is configured for high-autonomy, balanced local execution by default.
+
+Delivery ownership model:
+
+- Build-out work in this repository is executed by the coding agent loop.
+- Humans are expected to operate onboarding and audit runs using delivered scripts and documentation.
+- Every customer-visible result must remain traceable to commands, model/tool context, and immutable evidence artifacts.
 
 ## Operating Contexts
 
@@ -22,12 +30,12 @@ Build app/workload code in a separate target repository that consumes this frame
 - Activate only required overlays.
 - Keep workload manifests/scripts/tests in the target repository.
 
-### Tooling context (OpenCode and VS Code/Copilot)
+### OpenCode TUI context
 
-You can maintain this framework using any editor workflow, including VS Code/Copilot.
+Use OpenCode TUI as the supported interaction model for operating and customizing this repository.
 
-- OpenCode commands are the canonical automated workflow documented in this repository.
-- If using other tooling, still run the same validation commands before commit.
+- Repo-local slash commands are the primary user and maintainer interface.
+- Underlying scripts remain implementation detail behind those commands.
 
 ## Enforced Delivery Loop
 
@@ -45,12 +53,8 @@ Documentation and agent requirements:
 
 - Update [README.md](../README.md) and impacted files under `docs/` after every non-trivial change.
 - Update and verify agent and command documentation under `.opencode/agents/` and `.opencode/commands/` when behavior changes.
-- Run `python scripts/ci/validate_repo.py` before commit to mirror CI checks.
-- Run `python scripts/ci/check_multi_cloud_regressions.py` for coexistence safety.
-- Run `python scripts/ci/check_command_smoke.py` for command wiring safety.
-- Run `python scripts/ci/check_container_policies.py` for container baseline safety.
-- Run `python scripts/ci/check_sample_apps.py` for sample-runner integrity.
-- Run `python scripts/ci/check_secrets_baseline.py` for secret leakage baseline checks.
+- Use `/precommit` as the default final validation path before commit.
+- Use `/verify` or `/test` when you need focused validation evidence during implementation.
 - For module work, ensure changes align with [docs/module-contract.md](module-contract.md), [docs/module-authoring.md](module-authoring.md), [docs/module-activation.md](module-activation.md), and [docs/module-policy-checks.md](module-policy-checks.md).
 
 Default characteristics:
@@ -71,15 +75,27 @@ Use OpenCode tools guidance and permission rules together:
 Practical mapping in this repo:
 
 - `edit` governs file modifications (`edit`, `write`, `apply_patch`).
-- `bash` is broadly allowed, with explicit deny/ask overrides in `opencode.json` and `opencode.max.json`.
+- `bash` is broadly allowed, with explicit deny/ask overrides in `opencode.json` and `opencode.balanced.json`.
 - `webfetch` is allowed for fixed URL retrieval; `websearch` is ask-only for discovery.
 
 Repository-specific permission keys:
 
 - Keys like `external_directory` and `doom_loop` are intentional local policy controls.
-- Treat `opencode.json` and `opencode.max.json` as source of truth for active permission behavior.
+- Treat `opencode.json` and `opencode.balanced.json` as source of truth for active permission behavior.
 
 ## Main Commands
+
+### `/prepare`
+
+Use to confirm the repository and workstation are ready for operator use.
+
+### `/authenticate`
+
+Use to validate Azure authentication and live-scope readiness.
+
+### `/audit`
+
+Use to run the operator audit flow in fixture or live mode.
 
 ### `/goal`
 
@@ -109,7 +125,7 @@ Use after non-trivial changes to synchronize [README.md](../README.md), affected
 
 ### `/precommit`
 
-Use before commit to run final quality gates, including repository validation with `python scripts/ci/validate_repo.py`.
+Use before commit to run final quality gates.
 
 ### `/mode-status`
 
@@ -118,10 +134,6 @@ Use to inspect active mode defaults, optional profiles, and command routing.
 ### `/mode-balanced-objective`
 
 Use to force balanced execution for a specific objective.
-
-### `/mode-quality-objective`
-
-Use to force max-quality execution for a specific objective.
 
 ### `/cloud-plan`, `/cloud-verify`, `/cloud-arch-review`
 
@@ -143,7 +155,26 @@ Use to validate local workstation prerequisites and baseline repository readines
 
 ### `/platform-scorecard`
 
-Use to generate the consolidated quality report at [reports/platform-quality-scorecard.md](../reports/platform-quality-scorecard.md).
+Use to generate the consolidated quality report described in [docs/platform-quality-scorecard.md](platform-quality-scorecard.md).
+
+### `/framework-pack`
+
+Use to list, install, and apply framework packs in one OpenCode command.
+
+Example intents:
+
+1. `/framework-pack list`
+2. `/framework-pack install dutch sme`
+3. `/framework-pack apply dutch enterprise`
+
+### `/governance-evidence`
+
+Use to generate governance evidence, optionally with a specific framework pack context.
+
+Example intents:
+
+1. `/governance-evidence`
+2. `/governance-evidence dutch sme`
 
 ### `/decision-log`
 
@@ -160,14 +191,6 @@ Use for a focused check of the current workspace state or a named scope.
 ### `/stabilize`
 
 Use when the goal is to get the tree back to the healthiest verifiable state after partial or failing work.
-
-### `/goal-quality`
-
-Use when you want the max-quality 30B goal loop on demand.
-
-### `/stabilize-quality`
-
-Use when you want the max-quality 30B stabilization loop on demand.
 
 ### `/handoff`
 

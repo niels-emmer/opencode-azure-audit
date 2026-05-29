@@ -1,7 +1,7 @@
 ---
 description: Read-only regression and risk reviewer for final pass checks before handoff.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.1
 permission:
   edit: deny

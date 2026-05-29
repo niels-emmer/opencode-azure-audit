@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceId": "ev_run20260529_0001_a1b2c3d4",
+  "runId": "run20260529",
+  "collectedAt": "2026-05-29T12:00:00Z",
+  "source": {
+    "provider": "azure",
+    "service": "policy",
+    "resourceType": "policyAssignment",
+    "scope": "/subscriptions/11111111-2222-3333-4444-555555555555"
+  },
+  "lineage": {
+    "command": "az policy assignment list --scope /subscriptions/11111111-2222-3333-4444-555555555555",
+    "model": {
+      "provider": "ollama",
+      "name": "qwen2.5-coder:14b",
+      "temperature": 0.1
+    },
+    "tool": {
+      "name": "azure-cli",
+      "version": "2.76.0"
+    },
+    "parametersHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "responseHash": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "payloadHash": "3333333333333333333333333333333333333333333333333333333333333333",
+  "payload": {
+    "assignmentCount": 12,
+    "nonCompliantAssignments": 2
+  },
+  "tags": [
+    "policy",
+    "compliance"
+  ]
+}

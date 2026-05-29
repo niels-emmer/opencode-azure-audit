@@ -1,0 +1,8 @@
+[
+  {
+    "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-core/providers/Microsoft.Storage/storageAccounts/stcore001",
+    "name": "stcore001",
+    "type": "Microsoft.Storage/storageAccounts",
+    "location": "eastus"
+  }
+]

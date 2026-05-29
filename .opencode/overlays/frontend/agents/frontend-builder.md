@@ -1,7 +1,7 @@
 ---
 description: Frontend specialist template for component work, interaction quality, responsive behavior, and accessibility.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: ollama/qwen2.5-coder:14b
 temperature: 0.2
 permission:
   task: deny
