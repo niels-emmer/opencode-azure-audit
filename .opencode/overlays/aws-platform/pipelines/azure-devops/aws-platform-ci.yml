@@ -1,0 +1,74 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+stages:
+  - stage: Validate
+    jobs:
+      - job: TerraformAndPolicyChecks
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - script: |
+              set -euo pipefail
+              TERRAFORM_VERSION=1.8.5
+              curl -sSL -o terraform.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+              unzip -o terraform.zip -d "$(Agent.TempDirectory)/bin"
+              echo "##vso[task.prependpath]$(Agent.TempDirectory)/bin"
+            displayName: Install Terraform
+          - script: |
+              set -euo pipefail
+              CONFTST_VERSION=0.57.0
+              curl -sSL -o conftest.tar.gz "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTST_VERSION}/conftest_${CONFTST_VERSION}_Linux_x86_64.tar.gz"
+              tar -xzf conftest.tar.gz conftest
+              mv conftest "$(Agent.TempDirectory)/bin/conftest"
+              chmod +x "$(Agent.TempDirectory)/bin/conftest"
+            displayName: Install Conftest
+          - script: |
+              set -euo pipefail
+              curl -sL "https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh" | bash
+              mv ./bin/tfsec "$(Agent.TempDirectory)/bin/tfsec"
+              chmod +x "$(Agent.TempDirectory)/bin/tfsec"
+            displayName: Install tfsec
+          - script: |
+              set -euo pipefail
+              tf_files=$(git ls-files '*.tf')
+              if [ -z "$tf_files" ]; then
+                echo "No Terraform files found; skipping terraform checks."
+                exit 0
+              fi
+              for dir in $(printf "%s\n" "$tf_files" | xargs -n1 dirname | sort -u); do
+                terraform -chdir="$dir" fmt -check -recursive
+                terraform -chdir="$dir" init -backend=false -input=false
+                terraform -chdir="$dir" validate
+              done
+            displayName: Terraform fmt/validate
+          - script: |
+              set -euo pipefail
+              tf_files=$(git ls-files '*.tf')
+              if [ -z "$tf_files" ]; then
+                echo "No Terraform files found; skipping security scan."
+                exit 0
+              fi
+              "$(Agent.TempDirectory)/bin/tfsec" --minimum-severity MEDIUM .
+            displayName: Terraform security scan
+          - script: |
+              set -euo pipefail
+              tf_files=$(git ls-files '*.tf')
+              if [ -z "$tf_files" ]; then
+                echo "No Terraform files found; skipping plan and policy checks."
+                exit 0
+              fi
+
+              mkdir -p "$(Agent.TempDirectory)/tfplans"
+              for dir in $(printf "%s\n" "$tf_files" | xargs -n1 dirname | sort -u); do
+                safe_dir=$(echo "$dir" | tr '/ ' '__')
+                terraform -chdir="$dir" plan -input=false -lock=false -refresh=false -out=tfplan.bin
+                terraform -chdir="$dir" show -json tfplan.bin > "$(Agent.TempDirectory)/tfplans/${safe_dir}.json"
+              done
+
+              "$(Agent.TempDirectory)/bin/conftest" test "$(Agent.TempDirectory)/tfplans"/*.json --policy .opencode/overlays/aws-platform/policy
+            displayName: Terraform plan

@@ -1,0 +1,52 @@
+{
+  "id": "local-app-platform",
+  "version": "0.1.0",
+  "displayName": "Local App Platform Module",
+  "namespace": "app",
+  "cloud": "generic",
+  "activation": {
+    "profiles": [
+      "base",
+      "local-app"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": false
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "wellArchitectedPillars": [
+      "security",
+      "reliability",
+      "performance-efficiency",
+      "cost-optimization",
+      "operational-excellence"
+    ],
+    "requiredChecks": [
+      "dockerfile-policy-check",
+      "compose-policy-check",
+      "container-security-baseline",
+      "sample-app-smoke",
+      "pipeline-github-actions",
+      "pipeline-azure-devops"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": [
+      {
+        "type": "single-stage-image",
+        "scope": "prototype-or-learning-repositories-only",
+        "rationale": "Early prototypes may prioritize speed over image optimization before hardening.",
+        "expiry": "2027-06-30",
+        "approval": "platform-maintainer"
+      }
+    ]
+  }
+}

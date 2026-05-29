@@ -1,0 +1,25 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+stages:
+  - stage: Validate
+    jobs:
+      - job: LocalAppQualityChecks
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.x'
+          - script: python scripts/ci/validate_repo.py
+            displayName: Validate repository
+          - script: python scripts/ci/check_command_smoke.py
+            displayName: Command smoke tests
+          - script: python scripts/ci/check_container_policies.py
+            displayName: Container policy checks
+          - script: python scripts/ci/check_sample_apps.py
+            displayName: Sample app checks

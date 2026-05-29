@@ -1,0 +1,40 @@
+{
+  "id": "fixture-azure-missing-multicloud",
+  "version": "0.1.0",
+  "displayName": "Fixture Missing Multi Cloud Profile",
+  "namespace": "fxa",
+  "cloud": "azure",
+  "activation": {
+    "profiles": [
+      "azure"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": true
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check",
+      "pipeline-github-actions",
+      "pipeline-azure-devops",
+      "well-architected-review",
+      "zero-trust-baseline",
+      "defense-in-depth",
+      "hub-spoke-architecture"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": []
+  }
+}

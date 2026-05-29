@@ -1,0 +1,46 @@
+name: Repository Hygiene
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate governance files and markdown links
+        run: python scripts/ci/validate_repo.py
+
+      - name: Run multi-cloud regression fixtures
+        run: python scripts/ci/check_multi_cloud_regressions.py
+
+      - name: Run command smoke checks
+        run: python scripts/ci/check_command_smoke.py
+
+      - name: Run container policy checks
+        run: python scripts/ci/check_container_policies.py
+
+      - name: Run sample app checks
+        run: python scripts/ci/check_sample_apps.py
+
+      - name: Run secrets baseline checks
+        run: python scripts/ci/check_secrets_baseline.py
+
+      - name: Generate platform quality scorecard
+        run: python scripts/ci/generate_quality_scorecard.py
+
+      - name: Upload platform quality scorecard
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-quality-scorecard
+          path: reports/platform-quality-scorecard.md

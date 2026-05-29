@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend API Sample</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+        background: radial-gradient(circle at top right, #ffeab9, #fff8e8 40%, #f6f7fb 100%);
+        color: #2d2b1f;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      .card {
+        width: min(760px, 100%);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #e7d8a9;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 12px 28px rgba(88, 66, 15, 0.12);
+      }
+      button {
+        padding: 0.65rem 1rem;
+        border: none;
+        background: #a46300;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      pre {
+        margin-top: 1rem;
+        background: #fcf4dd;
+        padding: 0.8rem;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Frontend + API Sample</h1>
+        <p>Click to request data from the API service.</p>
+        <button id="load">Load API Message</button>
+        <pre id="out">waiting...</pre>
+      </section>
+    </main>
+    <script>
+      const out = document.getElementById("out");
+      document.getElementById("load").addEventListener("click", async () => {
+        out.textContent = "loading...";
+        try {
+          const res = await fetch("http://localhost:8000/api/message");
+          const data = await res.json();
+          out.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          out.textContent = `request failed: ${err}`;
+        }
+      });
+    </script>
+  </body>
+</html>

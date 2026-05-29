@@ -1,0 +1,97 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "/bin/zsh",
+  "enabled_providers": ["ollama"],
+  "share": "disabled",
+  "formatter": false,
+  "lsp": false,
+  "snapshot": true,
+  "model": "ollama/qwen2.5-coder:14b",
+  "small_model": "ollama/qwen2.5-coder:7b",
+  "default_agent": "goal-executor-balanced",
+  "instructions": [
+    "AGENTS.md",
+    ".opencode/instructions/base.md",
+    ".opencode/instructions/goal-loop.md"
+  ],
+  "plugin": [
+    "opencode-shell-strategy",
+    "opencode-notifier",
+    "opencode-vibeguard"
+  ],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1",
+        "timeout": 1800000,
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "qwen2.5-coder:7b": {
+          "name": "Qwen2.5 Coder 7B (Fast Local)",
+          "tool_call": true,
+          "temperature": true,
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "qwen2.5-coder:14b": {
+          "name": "Qwen2.5 Coder 14B (Balanced Local)",
+          "tool_call": true,
+          "temperature": true,
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "edit": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "task": "allow",
+    "skill": "allow",
+    "todowrite": "allow",
+    "question": "allow",
+    "webfetch": "allow",
+    "websearch": "ask",
+    "external_directory": "ask",
+    "doom_loop": "ask",
+    "bash": {
+      "*": "allow",
+      "git commit *": "ask",
+      "git rebase *": "ask",
+      "git reset *": "ask",
+      "git clean *": "ask",
+      "git tag *": "ask",
+      "git push *": "deny",
+      "rm -rf *": "deny",
+      "sudo *": "deny"
+    }
+  },
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 20000
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "tail_turns": 6,
+    "reserved": 24000
+  },
+  "experimental": {
+    "continue_loop_on_deny": true
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Only Sample</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+        background: linear-gradient(135deg, #f6f8ff 0%, #e3ecff 100%);
+        color: #17254f;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      .card {
+        width: min(680px, 100%);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #cbd8ff;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(18, 45, 90, 0.12);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.8rem;
+      }
+      p {
+        line-height: 1.5;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 1rem;
+        background: #0f4ae8;
+        color: white;
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Local Frontend Sample</h1>
+        <p>This sample is used as a golden path for local-app module validation.</p>
+        <span class="pill">containerized</span>
+      </section>
+    </main>
+  </body>
+</html>

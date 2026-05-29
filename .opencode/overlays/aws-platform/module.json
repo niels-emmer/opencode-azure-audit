@@ -1,0 +1,55 @@
+{
+  "id": "aws-cloud-platform",
+  "version": "0.1.0",
+  "displayName": "AWS Cloud Platform Module",
+  "namespace": "aws",
+  "cloud": "aws",
+  "activation": {
+    "profiles": [
+      "aws",
+      "multi-cloud"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": true
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "wellArchitectedPillars": [
+      "security",
+      "reliability",
+      "performance-efficiency",
+      "cost-optimization",
+      "operational-excellence"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check",
+      "pipeline-github-actions",
+      "pipeline-azure-devops",
+      "well-architected-review",
+      "zero-trust-baseline",
+      "defense-in-depth"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": [
+      {
+        "type": "cloudformation",
+        "scope": "bootstrap-foundation-and-legacy-enterprise-controls",
+        "rationale": "Some enterprise tenants require CloudFormation parity for existing governed stacks.",
+        "expiry": "2027-06-30",
+        "approval": "cloud-security-architect"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "azure-cloud-platform",
+  "version": "0.1.0",
+  "displayName": "Azure Cloud Platform Module",
+  "namespace": "az",
+  "cloud": "azure",
+  "activation": {
+    "profiles": [
+      "azure",
+      "multi-cloud"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": true
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "wellArchitectedPillars": [
+      "security",
+      "reliability",
+      "performance-efficiency",
+      "cost-optimization",
+      "operational-excellence"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check",
+      "pipeline-github-actions",
+      "pipeline-azure-devops",
+      "well-architected-review",
+      "zero-trust-baseline",
+      "defense-in-depth",
+      "hub-spoke-architecture"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": [
+      {
+        "type": "bicep",
+        "scope": "platform-bootstrap-and-landing-zone-primitives",
+        "rationale": "Some customers require Bicep for existing enterprise landing zone alignment.",
+        "expiry": "2027-06-30",
+        "approval": "platform-security-architect"
+      }
+    ]
+  }
+}

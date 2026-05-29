@@ -1,0 +1,41 @@
+{
+  "id": "fixture-azure-no-target-enforcement",
+  "version": "0.1.0",
+  "displayName": "Fixture Missing Target Enforcement",
+  "namespace": "fxb",
+  "cloud": "azure",
+  "activation": {
+    "profiles": [
+      "azure",
+      "multi-cloud"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": false
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check",
+      "pipeline-github-actions",
+      "pipeline-azure-devops",
+      "well-architected-review",
+      "zero-trust-baseline",
+      "defense-in-depth",
+      "hub-spoke-architecture"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": []
+  }
+}

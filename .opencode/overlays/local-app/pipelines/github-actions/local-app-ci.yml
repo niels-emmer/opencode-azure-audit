@@ -1,0 +1,31 @@
+name: Local App CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate repository
+        run: python scripts/ci/validate_repo.py
+
+      - name: Command smoke tests
+        run: python scripts/ci/check_command_smoke.py
+
+      - name: Container policy checks
+        run: python scripts/ci/check_container_policies.py
+
+      - name: Sample app checks
+        run: python scripts/ci/check_sample_apps.py

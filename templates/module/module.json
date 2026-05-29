@@ -1,0 +1,42 @@
+{
+  "id": "example-cloud-platform",
+  "version": "0.1.0",
+  "displayName": "Example Cloud Platform Module",
+  "namespace": "ex",
+  "cloud": "generic",
+  "activation": {
+    "profiles": ["base", "example"],
+    "defaultTargetRequiredWhenMultiCloud": true
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": ["github-actions", "azure-devops"],
+    "wellArchitectedPillars": [
+      "security",
+      "reliability",
+      "performance-efficiency",
+      "cost-optimization",
+      "operational-excellence"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": [
+      {
+        "type": "bicep",
+        "scope": "subscription-bootstrap-only",
+        "rationale": "Customer platform dependency",
+        "expiry": "2026-12-31",
+        "approval": "platform-architect"
+      }
+    ]
+  }
+}

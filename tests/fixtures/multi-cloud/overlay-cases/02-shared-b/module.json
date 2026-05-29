@@ -1,0 +1,31 @@
+{
+  "id": "fixture-shared-b",
+  "version": "0.1.0",
+  "displayName": "Fixture Shared Namespace B",
+  "namespace": "shared",
+  "cloud": "generic",
+  "activation": {
+    "profiles": [
+      "base"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": false
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "requiredChecks": [
+      "terraform-fmt"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": []
+  }
+}

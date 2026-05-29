@@ -1,0 +1,31 @@
+{
+  "id": "fixture-invalid-prefix",
+  "version": "0.1.0",
+  "displayName": "Fixture Invalid Prefix",
+  "namespace": "mc3",
+  "cloud": "generic",
+  "activation": {
+    "profiles": [
+      "base"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": false
+  },
+  "dependencies": [
+    "base-platform"
+  ],
+  "conflicts": [],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "requiredChecks": [
+      "terraform-fmt"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": []
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencode-local/schemas/module-manifest.schema.json",
+  "title": "OpenCode Local Module Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "displayName",
+    "namespace",
+    "cloud",
+    "activation",
+    "dependencies",
+    "conflicts",
+    "governance",
+    "exceptions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 3
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]{1,10}$"
+    },
+    "cloud": {
+      "type": "string",
+      "enum": ["azure", "aws", "generic"]
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profiles", "defaultTargetRequiredWhenMultiCloud"],
+      "properties": {
+        "profiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "defaultTargetRequiredWhenMultiCloud": {
+          "type": "boolean"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iac", "pipelineTargets", "wellArchitectedPillars", "requiredChecks"],
+      "properties": {
+        "iac": {
+          "type": "string",
+          "enum": ["terraform-first"]
+        },
+        "pipelineTargets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["github-actions", "azure-devops"]
+          },
+          "minItems": 2
+        },
+        "wellArchitectedPillars": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "security",
+              "reliability",
+              "performance-efficiency",
+              "cost-optimization",
+              "operational-excellence"
+            ]
+          },
+          "minItems": 5,
+          "uniqueItems": true
+        },
+        "requiredChecks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "exceptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "rules"],
+      "properties": {
+        "allowed": { "type": "boolean" },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "scope", "rationale", "expiry", "approval"],
+            "properties": {
+              "type": { "type": "string" },
+              "scope": { "type": "string" },
+              "rationale": { "type": "string" },
+              "expiry": { "type": "string" },
+              "approval": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

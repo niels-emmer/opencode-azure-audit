@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated reports
+reports/platform-quality-scorecard.md
+
+# OpenCode local runtime caches
+.opencode/node_modules/
+.opencode/package-lock.json
+.opencode/bun.lock
+.opencode/.gitignore

@@ -1,0 +1,43 @@
+{
+  "id": "fixture-overlap",
+  "version": "0.1.0",
+  "displayName": "Fixture Dependency Conflict Overlap",
+  "namespace": "fxc",
+  "cloud": "aws",
+  "activation": {
+    "profiles": [
+      "aws",
+      "multi-cloud"
+    ],
+    "defaultTargetRequiredWhenMultiCloud": true
+  },
+  "dependencies": [
+    "base-platform",
+    "shared-capability"
+  ],
+  "conflicts": [
+    "shared-capability"
+  ],
+  "governance": {
+    "iac": "terraform-first",
+    "pipelineTargets": [
+      "github-actions",
+      "azure-devops"
+    ],
+    "requiredChecks": [
+      "terraform-fmt",
+      "terraform-validate",
+      "security-static-scan",
+      "policy-check",
+      "pipeline-github-actions",
+      "pipeline-azure-devops",
+      "well-architected-review",
+      "zero-trust-baseline",
+      "defense-in-depth"
+    ]
+  },
+  "exceptions": {
+    "allowed": true,
+    "rules": []
+  }
+}
